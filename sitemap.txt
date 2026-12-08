@@ -17,3 +17,4 @@ https://wolff2.github.io/guides/recipe-cost-per-cupcake.html
 https://wolff2.github.io/guides/executor-duties-step-by-step.html
 https://wolff2.github.io/guides/how-many-death-certificates-do-you-need.html
 https://wolff2.github.io/guides/family-care-schedule-rotation.html
+https://wolff2.github.io/guides/home-bakery-customer-message-templates.html
