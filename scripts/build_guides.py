@@ -19,6 +19,9 @@ PRODUCTS = {
     "ts": dict(name="Caregiver & Nanny Timesheet", page="/shop/caregiver-nanny-timesheet.html", c1="#2f5d50", c2="#c8743a",
                  etsy="https://www.etsy.com/listing/4623090553/caregiver-timesheet-spreadsheet-nanny",
                  pitch="Caregiver and nanny hours, automatic overtime, a printable weekly timesheet, payments with balance owed and daily care notes, ready in Google Sheets and Excel."),
+    "home": dict(name="HomeCare Pro", page="/shop/homecare-pro.html", c1="#143a33", c2="#b8692f",
+                 etsy="https://www.etsy.com/listing/4641753760/home-maintenance-binder-google-sheets",
+                 pitch="Maintenance schedule, 48 task ideas, warranty tracker, repair log, contractor quotes and a yearly home budget, as an offline app, Excel and Google Sheets workbook and printable binder."),
     "exec": dict(name="Estate Executor Kit", page="/shop/estate-executor-kit.html", c1="#1f3a5f", c2="#b8862f",
                  etsy="https://www.etsy.com/listing/4613051306/estate-executor-checklist-spreadsheet",
                  pitch="54 pre-written executor tasks, accounts to close, estate ledger, beneficiary distribution and 8 letter templates, ready in Google Sheets and Excel."),
@@ -37,7 +40,7 @@ blockquote{background:#fff;border-left:4px solid var(--c2);padding:12px 16px;mar
 .list b{font-family:Georgia,serif;font-size:19px;display:block}.list span{font-family:system-ui,sans-serif;font-size:14px;color:#666}
 footer{margin-top:50px;font-family:system-ui,sans-serif;font-size:13px;color:#888}"""
 
-NAV = '<header><a href="/">LumivexaStore</a><nav><a href="/guides/">Guides</a><a href="/shop/home-bakery-system.html">Bakery</a><a href="/shop/family-care-hub.html">Caregiving</a><a href="/shop/estate-executor-kit.html">Executor</a></nav></header>'
+NAV = '<header><a href="/">LumivexaStore</a><nav><a href="/guides/">Guides</a><a href="/shop/home-bakery-system.html">Bakery</a><a href="/shop/family-care-hub.html">Caregiving</a><a href="/shop/estate-executor-kit.html">Executor</a><a href="/shop/homecare-pro.html">Home</a></nav></header>'
 FOOT = '<footer>LumivexaStore · Spreadsheet templates for Google Sheets and Excel · <a href="https://www.etsy.com/shop/LumivexaStore">Visit the shop on Etsy</a></footer></div></body></html>'
 
 def page(title, desc, url, c1, c2, body, extra=""):
@@ -74,9 +77,9 @@ def build():
                                                     f'<script type="application/ld+json">{ld}</script>'))
     items = "".join(f'<a href="/guides/{g["slug"]}.html"><b>{html.escape(g["title"])}</b><span>{html.escape(g["desc"])}</span></a>'
                     for g in sorted(live, key=lambda g: g["date"], reverse=True))
-    (out / "index.html").write_text(page("Guides for Home Bakers, Family Caregivers and Executors | LumivexaStore",
-        "Practical, step-by-step guides for home bakers, family caregivers and estate executors.", f"{SITE}/guides/",
-        "#1f3a5f", "#b8862f", f'<h1>Guides</h1><p>Practical, step-by-step guides for home bakers, family caregivers and estate executors.</p><div class="list">{items}</div>'))
+    (out / "index.html").write_text(page("Guides for Home Bakers, Caregivers, Executors and Homeowners | LumivexaStore",
+        "Practical, step-by-step guides for home bakers, family caregivers, estate executors and homeowners.", f"{SITE}/guides/",
+        "#1f3a5f", "#b8862f", f'<h1>Guides</h1><p>Practical, step-by-step guides for home bakers, family caregivers, estate executors and homeowners.</p><div class="list">{items}</div>'))
     urls = [f"{SITE}/", f"{SITE}/guides/"] + [f"{SITE}{P['page']}" for P in PRODUCTS.values()] + [f"{SITE}/guides/{g['slug']}.html" for g in live]
     sm = "".join(f"<url><loc>{u}</loc></url>" for u in urls)
     (ROOT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>\n')

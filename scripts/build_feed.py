@@ -47,6 +47,6 @@ def write(name, items, title):
 
 now = format_datetime(datetime.datetime.now(datetime.timezone.utc))
 write("feed.xml", live, "LumivexaStore")
-for slug, t in [("home-bakery-system", "Home Bakery"), ("family-care-hub", "Family Care"), ("estate-executor-kit", "Estate Executor")]:
+for slug, t in [("home-bakery-system", "Home Bakery"), ("family-care-hub", "Family Care"), ("estate-executor-kit", "Estate Executor"), ("homecare-pro", "HomeCare Pro")]:
     write(f"feed-{slug}.xml", [p for p in live if p.get("feed") == slug], f"LumivexaStore - {t}")
 print(f"{len(live)} of {len(pins)} pins live")
