@@ -1,0 +1,40 @@
+from unittest.mock import patch
+from tempfile import TemporaryDirectory
+import datetime as d
+from pathlib import Path
+import social as s
+import json, os
+p=s.catalog()
+assert len(p)>=72
+for channel in s.CHANNELS:
+    h={}
+    for i in range(72):
+        day=d.date(2026,12,17)+d.timedelta(days=i)
+        n=s.pick(channel,day,h,p)
+        if channel=='facebook' and day in s.BLOCKED:
+            assert n is None
+            continue
+        assert n and (channel!='facebook' or n not in s.RESERVED)
+        assert len(s.caption(channel,n,p[n]))<2200
+        h[day.isoformat()]={'pin':n}
+        assert not s.pick(channel,day,h,p)
+    assert len({r['pin'] for r in h.values()})==len(h)
+with patch.object(s,'graph',return_value={'id':'wrong','username':'wrong','user_id':'23'}),patch.dict(os.environ,IG_USERNAME='test'):
+    for network in s.CHANNELS:
+        try: s.check(network)
+        except ValueError: pass
+        else: raise AssertionError('wrong identity accepted')
+for net in s.CHANNELS:
+    for fail in [False,True]:
+        with TemporaryDirectory() as tmp, patch.object(s,'STATE',Path(tmp)),patch.object(s,'check',return_value='123'),patch.object(s,'build_opener') as op,patch.object(s.subprocess,'run'),patch.object(s,'graph') as graph:
+            op.return_value.open.return_value.__enter__.return_value.read.return_value=b'\xff\xd8'
+            graph.side_effect=([{'id':'222'},{'status_code':'FINISHED'}] if net=='instagram' else [])+[TimeoutError() if fail else {'id':'333'}]
+            day=d.date(2026,12,18)
+            try: s.run(net,day,True)
+            except TimeoutError: assert fail
+            row=json.loads((s.STATE/(net+'.json')).read_text())[str(day)]
+            assert row['status']==('pending' if fail else 'published')
+            count=graph.call_count
+            s.run(net,day,True)
+            assert count==graph.call_count
+print('Social checks passed')

@@ -1,0 +1,51 @@
+name: Lumivexa social
+on:
+  push:
+    branches: [main]
+    paths: ['scripts/social*','scripts/test_social.py','.github/workflows/social.yml','data/social-products.json']
+  schedule:
+    - cron: '37 16 * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Verify identities only, or publish today (once per account)'
+        type: choice
+        options: [verify, publish]
+        default: verify
+permissions:
+  contents: write
+concurrency:
+  group: lumivexa-social
+  cancel-in-progress: false
+jobs:
+  social:
+    if: github.ref == 'refs/heads/main' && github.repository == 'wolff2/wolff2.github.io'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/test_social.py
+      - name: Prepare public Instagram images on separate branch
+        run: |
+          bash scripts/social-state.sh open
+          python3 -m pip install --quiet Pillow==11.3.0
+          python3 scripts/social.py prepare
+          bash scripts/social-state.sh save
+          python3 scripts/social.py preview
+      - name: Facebook
+        id: fb
+        if: github.event_name != 'push'
+        continue-on-error: true
+        env:
+          MODE: ${{ github.event_name == 'schedule' && 'publish' || inputs.mode }}
+          FB_TOKEN: ${{ secrets.LUMIVEXA_FB_PAGE_TOKEN }}
+        run: python3 scripts/social.py facebook
+      - name: Instagram
+        if: github.event_name != 'push'
+        env:
+          MODE: ${{ github.event_name == 'schedule' && 'publish' || inputs.mode }}
+          IG_TOKEN: ${{ secrets.LUMIVEXA_IG_TOKEN }}
+          IG_USERNAME: ${{ secrets.LUMIVEXA_IG_USERNAME }}
+        run: python3 scripts/social.py instagram
+      - if: steps.fb.outcome == 'failure'
+        run: exit 1
