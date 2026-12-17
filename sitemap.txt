@@ -5,6 +5,7 @@ https://wolff2.github.io/shop/cake-pricing-calculator.html
 https://wolff2.github.io/shop/family-care-hub.html
 https://wolff2.github.io/shop/caregiver-nanny-timesheet.html
 https://wolff2.github.io/shop/homecare-pro.html
+https://wolff2.github.io/shop/shift-family-pro.html
 https://wolff2.github.io/shop/stableledger-pro.html
 https://wolff2.github.io/shop/estate-executor-kit.html
 https://wolff2.github.io/guides/how-to-price-a-cake.html

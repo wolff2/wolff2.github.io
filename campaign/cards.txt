@@ -1,0 +1,163 @@
+exec
+Who has already been told?|List the people already reached|Mark the caller beside each name|Give missed calls a follow-up date
+The first folder after a loss|Keep a page for incoming questions|File dated notes behind it|Leave space for replies
+What to write after a bank call|Date and department|Reference number and next request|Where to send the reply
+A quiet way to share updates|Choose one family contact|Agree on a time for updates|Keep private details out of group texts
+What goes in an estate call log?|Who called and when|What they asked you to provide|When they expect to reply
+Three piles for incoming mail|Envelopes needing a response|Statements to match with records|Items to review with an adviser
+Where is the original document?|Describe the folder and location|Name the person holding it|Record when it was last checked
+Make a list of unanswered questions|Give each question one contact|Keep the exact wording of replies|Mark what still needs clarification
+Two relatives called the same office|Use one shared contact list|Assign one caller per organization|Date the last conversation
+Lost track of a promised callback?|Write down the expected day|Add a short reference to the call|Check the inbox before calling again
+How many copies did you send?|Count copies by document|Record who received each one|Note whether a return is expected
+A checklist for the next family call|What changed this week?|What is still waiting on a reply?|Who can help with one task?
+Before you send a document|Confirm the recipient independently|Ask which format is accepted|Record the delivery method
+Which office asked for what?|Use a separate row per request|Keep document names exact|Mark each item sent or pending
+A simple letter reference system|Choose a short letter ID|Add the date and organization|Use that ID in your reply log
+An executor’s first meeting notes|Bring a list of open questions|Leave room for unfamiliar terms|Write down who owns the next step
+Name estate files so you can find them|Start with the date|Add the sender and document type|Use a version number for revisions
+What arrived in the post today?|Capture the sender and date|Copy any stated response date|Flag unclear wording for review
+Before a visit to the property|Check who is meeting you|List the rooms to document|Bring the previous visit notes
+A room-by-room inventory|Give each room a short code|Number the items in that room|Match photo names to item numbers
+Two similar items in one inventory?|Note distinguishing marks|Add location and condition|Link a separate photo to each
+How to label boxes for a family review|Write a box ID on two sides|List contents on one index page|Note the current storage location
+A record for sentimental items|Describe the object in plain words|Record family stories separately|Keep requests distinct from decisions
+Tracking a borrowed family item|Record who has it|Note when it was last seen|Keep any ownership questions open
+Which keys belong to which place?|Use neutral labels on key rings|Store the location list privately|Record each handoff
+A vehicle paperwork index|Note the make and model|Locate the registration documents|List questions for the relevant office
+Keeping track of appraisals|Use the same ID as the inventory|Record the valuation date|File the written report reference
+Separate estimates from final values|Label the source of each figure|Add its effective date|Retain the earlier estimate for context
+One item appears twice in the list|Compare photos and descriptions|Check the room and reference number|Flag the duplicate before totaling
+What belongs in a property visit log?|Who attended the visit|What was observed on site|What needs a second look
+A list for the next adviser call|Group questions by subject|Put time-sensitive items first|Write down the exact answers
+Keep estate receipts in order|Assign each receipt a number|Use the same number in the ledger|Keep a private backup copy
+A missing receipt in the ledger?|Flag the row as incomplete|Record the vendor and date|Track the request for a copy
+Was that invoice paid twice?|Compare the vendor and total|Match each bank reference|Flag similar entries for review
+One bill, two payments|Keep the original invoice amount|Give each payment its own line|Compare their sum with the bill
+How to record a refund|Reference the original expense|Write the actual refund date|Check the net amount once
+The difference between billed and paid|Keep the invoice date|Record payment dates separately|Mark any balance still to check
+Did someone cover a cost personally?|Record who paid and why|Attach the receipt reference|Leave reimbursement status open
+Make a recurring bill inventory|List the provider and frequency|Note the last statement seen|Ask what happens next
+Subscription records after a loss|Find the latest charge|Record the service contact|Log the provider’s instructions
+How to organize utility correspondence|Group letters by address|Note the service period|Keep the last reference number handy
+Where did this deposit come from?|Copy the transaction description|Check it against incoming notices|Keep uncertain entries flagged
+Estate expenses by category|Choose a short category list|Use one spelling for each label|Review uncategorized entries weekly
+A monthly ledger check|Compare each line with a statement|Highlight missing references|Date your completed review
+Build a trail from statement to receipt|Start with the statement date|Follow the matching ledger ID|Check the original receipt
+Three things to note about a payment|What the payment covered|Who received it and when|Where to find confirmation
+A clearer expense summary for family|Show totals by category|List unresolved figures separately|Remove sensitive account details
+The invoice has changed again|Label the revised copy clearly|Record the amount that changed|Link the replacement to the original
+A simple insurance contact log|Record the provider and department|Note the case reference|Keep a list of requested documents
+What’s still waiting on a reply?|Filter your notes for open requests|Sort by expected response date|Give each follow-up a named owner
+Organize a stack of statements|Sort first by institution|Order by statement period|List gaps on a cover sheet
+A handoff between co-executors|Share the latest dated summary|Point out tasks already underway|Confirm the next check-in
+Keep a record of family requests|Use a date and short description|Note who raised the question|Record how it was answered
+Which version did everyone receive?|Add a date to each summary|List recipients in a private log|Flag superseded copies
+Plan a short executor work session|Pick one category of paperwork|Finish one small group of entries|Leave a note about where to restart
+Before archiving a folder|Check the index against its contents|Mark any missing pages|Ask about retention before disposal
+What changed since the last update?|List new documents received|Record payments and open items|Highlight one decision still needed
+A private index for online services|Record the service name only|Locate its official support channel|Keep passwords out of the list
+How to track delivery confirmations|Save the mailing date|Add the tracking reference|Record receipt when confirmed
+How to log a returned letter|Note the return reason|Verify a new address independently|Link the next attempt to the first
+One page for professional contacts|Group contacts by role|Record the office and preferred channel|Add the latest case reference
+Track a documented handover|Record the item ID|Note the recipient and date|Keep the confirmation reference
+When a figure is still unknown|Leave a visible question on the row|Name the source you are waiting for|Update the total after confirmation
+A calmer weekly estate review|Review incoming mail|Match receipts and payment records|Choose the next three calls
+Inside an executor binder|Start with the task roadmap|Keep financial records together|Index letters by organization
+care
+A parent has two appointments on one day|Note both check-in times|Allow travel between locations|Confirm who stays for the second visit
+Who is taking Dad home?|Name the return driver|Share the pickup entrance|Confirm the ride before leaving
+When a care appointment moves|Mark the old date as changed|Update the family calendar|Tell the person providing transport
+Your parent’s preferred routine|Ask what they want to keep doing|List where help is welcome|Review changes together
+Before a sibling covers the weekend|Share the current schedule privately|Point out pending errands|Agree when to check in
+A phone tree for family caregivers|Choose a first contact|Agree who calls the next person|Test the list after a number changes
+A better note for the next caregiver|Write what actually happened|Label open questions clearly|Name the next person to contact
+Track a shared grocery run|Keep the receipt total|Separate personal purchases|Note who covered the shared portion
+When siblings split costs unevenly|Record the agreed shares|Compare them with the total|Log repayments separately
+Where did the care budget go?|Group receipts by purpose|Compare repeated expenses|Review the biggest change together
+What goes in a care contact sheet?|Name and role|Office phone and preferred time|Date the information was checked
+A quieter way to plan respite|Mark when the usual helper rests|Confirm who takes over|Keep a backup contact available
+What to bring to a care meeting|The current appointment calendar|A list of unresolved questions|A place to write down decisions
+Family updates without a long group chat|Share one short weekly summary|Keep private details restricted|Invite corrections by a set time
+Planning care from another city|Choose tasks you can handle remotely|Confirm the local point of contact|Agree when to compare notes
+Medication list paperwork check|Keep the latest clinician list dated|Mark older copies clearly|Ask the pharmacist about differences
+Preparing for a pharmacy pickup|Confirm the order is ready|Check who may collect it|Record completion in the handoff
+When two helpers do the same errand|Give the errand a single owner|Show the latest status|Send a note when it is finished
+Map a week of meal deliveries|Ask about preferences first|Label each delivery day|Confirm who brings the next meal
+A printable page for a hospital visit|List questions in priority order|Make room for the care team’s notes|Record the next contact
+Care visits around working hours|Mark nonnegotiable work blocks|Add realistic travel time|Check the uncovered periods
+A small expense that keeps adding up|Collect parking receipts for a week|Total the amounts by driver|Check the agreed split
+A care binder for the next family visit|Print only current pages|Add the date to the cover|Keep the binder in a private place
+Review next month’s care calendar|Check upcoming visits|Confirm driver availability|Choose a backup for each gap
+cake
+Are you charging for setup time?|Count time spent at the venue|Include packing and travel|Show setup in the quote
+How much does one cake layer cost?|Total the batch ingredients|Count usable layers|Divide cost by that yield
+Price a small batch of cupcakes|Start with the batch cost|Add liners and boxes|Divide by the cupcakes you can sell
+The hidden cost of a cake board|Price the board and box|Include supports and wrap|Add the total once per order
+A quick butter cost calculation|A 500 g pack costs $6|A recipe needs 125 g|That portion costs $1.50
+What did that custom topper cost?|Include materials and shipping|Count assembly time|Check the final quote
+How to quote two cake sizes|Keep the design consistent|Adjust portions and materials|Show both totals side by side
+Delivery charges for a custom cake|Estimate the round trip|Include tolls and parking|List delivery separately
+Is your cake quote still current?|Check the latest supplier prices|Review your hourly rate|Date the revised quote
+A rush cake order just came in|Check your available hours|Price extra shopping and delivery|Confirm the updated total in writing
+Before offering a cake discount|Write down the usual price|Subtract the proposed discount|Compare the result with total costs
+When the client changes the design|Save the first quote|Price the new elements|Confirm the revised amount
+Cake pricing by serving|Choose a serving count|Divide the quoted price by servings|Explain the portion size
+Pricing a dozen decorated cookies|Time a complete decorating batch|Add packaging per dozen|Check your earnings per hour
+Count the time after baking|Include washing up|Add final packing time|Check the hours against your quote
+A price list for cake add-ons|Separate base designs from extras|Price each add-on in a clear unit|List what the base price includes
+Why a $100 cake can leave $20|Start with $100 in sales|Subtract $80 in total costs|The remaining $20 is a 20% margin
+Cake quote before and after a deposit|Write the agreed price|Subtract the deposit received|Show what remains due
+How to cost leftover frosting|Record the usable batch yield|Measure what went into the order|Allocate the batch cost by weight
+One recipe, two supplier prices|Convert to the same weight unit|Compare cost per gram|Update the ingredient rate
+Do your tasting boxes cover costs?|Add samples and inserts|Count boxes and packing time|Compare with the tasting fee
+What belongs on a cake quote?|Design and serving count|Collection date and quoted total|Payment details and open balance
+Check your most popular cake price|Recount ingredients and labor|Compare recent orders|Set a date for the next review
+bake
+A bakery order from inquiry to pickup|Record the requested collection date|Confirm the agreed design|Mark the balance at handoff
+Two customers with the same name?|Give each order a short ID|Add the pickup date|Use that ID on the box
+Before taking a weekend order|Count existing pickups|Block cooling and decorating time|Check packaging supplies
+A shopping list from confirmed orders|Combine ingredient quantities|Subtract usable stock|Round up to supplier pack sizes
+Track the deposit before baking|Record the amount received|Match it to the order number|Check the remaining balance
+A weekly bake list by deadline|Sort by collection time|Group compatible batches|Reserve a packing window
+Which bakery orders still need a reply?|Mark new inquiries|Separate quotes from confirmations|Schedule the next follow-up
+A Friday pickup checklist|Match box labels to orders|Confirm the collection window|Record the final payment
+Plan a seasonal menu in small batches|Count advance orders|Estimate batches by flavor|Review remaining capacity
+The bakery packaging shelf|Count boxes by size|Check boards and inserts|Compare against the next orders
+How much sold at the market?|Count starting units|Subtract unsold and sample items|Compare units sold with receipts
+Closing the bakery week|Match orders with payments|Record ingredient purchases|Review next week’s deposits
+Before accepting another custom order|Check the oven schedule|Allow time for decorations|Confirm a realistic pickup slot
+A better customer order note|Record the requested wording|Confirm spelling in writing|Attach the final design reference
+Spot a late bakery payment|Sort balances by due date|Check recent receipts|Record the last reminder
+Your first monthly bakery review|Total completed sales|Compare ingredients and packaging|Review outstanding orders
+stable
+Before a horse changes stalls|Check the last day in the old stall|Confirm the first day in the new one|Look for overlapping dates
+A boarding rate change mid-month|Record the old rate end date|Start the new stay the following day|Review both prorated lines
+Did the owner already pay a deposit?|Locate the payment reference|Match it to the correct invoice|Verify the outstanding amount
+Track shared and direct barn expenses|Assign horse-specific costs|Keep shared costs separate|Compare both totals at month end
+How many stall days went unused?|Multiply stalls by days in the month|Subtract occupied stall days|Review vacancies by week
+Before printing an owner invoice|Check the billing month|Review extra service quantities|Verify the owner details
+A farrier visit on a busy day|Add the appointment to the calendar|List the horses involved|Confirm who will meet the farrier
+A horse leaves before month end|Confirm the final billable day|Review outstanding services|Check the remaining balance
+Recording two exercise sessions|Choose the correct horse|Use the total units for that service|Check the rate before invoicing
+What if monthly board rose by 5%?|Start with a $600 rate|Calculate the $30 change|Compare the $630 scenario
+A quick check for the feed room|Count bags in one consistent unit|Compare with recorded movements|Flag unexplained differences
+What each horse contributes|Add board and extras|Subtract assigned costs|Review shared overhead separately
+Your boarding customer directory|Use one owner record per account|Link each horse to the right owner|Update contact details privately
+Back up the barn ledger|Download a dated JSON file|Keep a separate secure copy|Compare totals after a restore
+shift
+Two shifts overlap at school pickup|Mark the pickup window|Include both commutes|Name the adult who can arrive in time
+A night shift ends at sunrise|Add the trip home|Block time for recovery|Review morning childcare coverage
+Is an extra shift worth taking?|Start with the extra pay|Subtract travel and added care|Compare what remains
+Daycare closes before your shift ends|Mark the actual closing time|Check the earliest arrival home|Arrange cover for the gap
+How to plan a rotating family week|Enter both adults’ shifts|Add school and daycare hours|Review uncovered blocks together
+When a shift swap affects childcare|Change the work block|Update pickup and return travel|Reconfirm the care booking
+A backup plan for school holidays|Mark the closure dates|Compare both work calendars|Confirm care before the break
+Weekend shifts and family time|Block work and recovery first|Mark existing care commitments|Find a shared window
+Which childcare booking covers the gap?|Check the uncovered start time|Compare the booking end time|Confirm every handoff
+A family handoff after a long shift|Write down the next pickup|Name the person taking over|Confirm the next change of plans
+The commute that changes your schedule|Add travel before and after work|Check coverage at both ends|Review the tightest transition
+When both parents start early|Mark the first departure|Add the daycare opening time|Find the gap before drop-off
+What does an extra care hour cost?|Enter the agreed hourly rate|Multiply by additional hours|Compare with the shift premium
+The month before a new shift pattern|Map the first full rotation|Mark recurring care arrangements|Check exceptions one date at a time
+A printed schedule for the fridge|Choose the current week|Highlight pickup changes|Replace outdated copies
