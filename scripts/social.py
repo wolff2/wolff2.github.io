@@ -29,7 +29,7 @@ def catalog():
         if not re.fullmatch(r'https://wolff2\.github\.io/pins/[a-z0-9-]+-'+str(n)+r'\.jpg',image):
             raise ValueError('Unexpected image path')
         etsy,tags=products[page]
-        if n in result or not re.fullmatch(r'https://www.etsy.com/listing/[0-9]+/[a-z0-9-]+',etsy):
+        if n in result or not re.fullmatch(r'https://www.etsy.com/listing/[0-9]+(?:/[a-z0-9-]+)?',etsy):
             raise ValueError('Invalid catalog')
         result[n]=(p,etsy,tags)
     if not set(RESERVED)<=result.keys(): raise ValueError('Missing reserved items')
@@ -52,7 +52,12 @@ def pick(network,day,history,posts):
     used={e['pin'] for e in history.values()}
     if network=='facebook': used.update(RESERVED)
     last=history[max(history)]['pin'] if history else None
-    available=sorted(posts.keys()-used,key=lambda n:(posts[n][1]==posts.get(last,(None,None))[1],n!=603,n))
+    # Give each weekly boarding post the next open slot on or after its date.
+    candidates = posts.keys() - used
+    weekly = {n for n in candidates if posts[n][0]['feed'] == 'stableledger-pro'}
+    due = {n for n in weekly if posts[n][0]['date'] <= day.isoformat()}
+    available=sorted((candidates-weekly)|due,key=lambda n:(posts[n][1]==posts.get(last,(None,None))[1],n not in due,n!=603,n))
+    if not available and weekly: return None
     if not available: raise RuntimeError('Queue empty. Add fresh content.')
     if len(available)<8: print('::warning::Fewer than eight photos remain')
     return available[0]

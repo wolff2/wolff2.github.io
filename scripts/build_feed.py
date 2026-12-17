@@ -8,7 +8,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://wolff2.github.io"
 started = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0)
 today = started.date()
-feeds = dict([("home-bakery-system", "Home Bakery"), ("family-care-hub", "Family Care"), ("estate-executor-kit", "Estate Executor"), ("homecare-pro", "HomeCare Pro")])
+feeds = dict([("home-bakery-system", "Home Bakery"), ("family-care-hub", "Family Care"), ("estate-executor-kit", "Estate Executor"), ("homecare-pro", "HomeCare Pro"), ("stableledger-pro", "StableLedger Pro")])
 pins = json.loads((ROOT / "data/pins.json").read_text())
 live = [p for p in pins if datetime.date.fromisoformat(p["date"]) <= today]
 # first time an item goes live, stamp it with the real time so Pinterest sees it as new
@@ -35,12 +35,13 @@ def item(p):
   </item>"""
 
 def write(name, items, title):
+    description = "Horse boarding, livery and stable management with StableLedger Pro" if name == "feed-stableledger-pro.xml" else "Spreadsheet templates for Google Sheets and Excel"
     xml = f"""<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/">
  <channel>
   <title>{title}</title>
   <link>{SITE}/</link>
-  <description>Spreadsheet templates for Google Sheets and Excel</description>
+  <description>{description}</description>
   <language>en</language>
   <lastBuildDate>{now}</lastBuildDate>
 {chr(10).join(item(p) for p in items)}

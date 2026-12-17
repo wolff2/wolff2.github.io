@@ -45,4 +45,18 @@ for net in s.CHANNELS:
             count=graph.call_count
             s.run(net,day,True)
             assert count==graph.call_count
+weekly={n for n,item in p.items() if item[0]["feed"]=="stableledger-pro"}
+assert len(weekly)>=12
+for channel in s.CHANNELS:
+    simulated={}
+    for i in range(90):
+        day=d.date(2026,12,17)+d.timedelta(days=i)
+        if len(simulated)==len(p)-(len(s.RESERVED) if channel=="facebook" else 0): break
+        n=s.pick(channel,day,simulated,p)
+        if not n: continue
+        if n in weekly:
+            assert p[n][0]["date"] <= str(day)
+            assert p[n][1]=="https://www.etsy.com/listing/4642702364"
+        simulated[str(day)]={"pin":n}
+    assert weekly <= {e["pin"] for e in simulated.values()}
 print('Social checks passed')
