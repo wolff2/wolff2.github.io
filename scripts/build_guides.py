@@ -80,6 +80,14 @@ def build():
     (out / "index.html").write_text(page("Guides for Home Bakers, Caregivers, Executors and Homeowners | LumivexaStore",
         "Practical, step-by-step guides for home bakers, family caregivers, estate executors and homeowners.", f"{SITE}/guides/",
         "#1f3a5f", "#b8862f", f'<h1>Guides</h1><p>Practical, step-by-step guides for home bakers, family caregivers, estate executors and homeowners.</p><div class="list">{items}</div>'))
+    home = ROOT / 'shop/homecare-pro.html'
+    links = [f'<a href="/guides/{g["slug"]}.html">{html.escape(g["title"])}</a>'
+             for g in live if g['product']=='home']
+    section = '<p>Free guides: '+' · '.join(links)+'</p>' if links else ''
+    content = re.sub(r'<!--live-guides-->.*?<!--/live-guides-->',
+                     lambda _: '<!--live-guides-->'+section+'<!--/live-guides-->',
+                     home.read_text(),flags=re.S)
+    home.write_text(content)
     urls = [f"{SITE}/", f"{SITE}/guides/"] + [f"{SITE}{P['page']}" for P in PRODUCTS.values()] + [f"{SITE}/guides/{g['slug']}.html" for g in live]
     sm = "".join(f"<url><loc>{u}</loc></url>" for u in urls)
     (ROOT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>\n')

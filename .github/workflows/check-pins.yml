@@ -1,0 +1,26 @@
+name: Check Pin calendar
+on:
+  push:
+    paths:
+      - 'data/pins.json'
+      - 'data/guides.json'
+      - 'scripts/*.py'
+      - 'pins/*.jpg'
+      - 'shop/*.html'
+      - 'pin-source.js'
+      - '.github/workflows/check-pins.yml'
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test the next available date and link checks
+        run: python3 scripts/test_pin_queue.py
+      - name: Build the guides and validate all Pin files without publishing
+        run: |
+          python3 scripts/build_guides.py
+          python3 scripts/build_feed.py
+          node --check pin-source.js

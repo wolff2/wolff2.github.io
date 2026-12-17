@@ -1,20 +1,24 @@
 """Writes feed.xml with every scheduled pin whose date is today or earlier (UTC)."""
 import json, datetime, pathlib, os
+from feed_checks import check, validate
 from email.utils import format_datetime
 from xml.sax.saxutils import escape
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://wolff2.github.io"
-today = datetime.datetime.now(datetime.timezone.utc).date()
+started = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0)
+today = started.date()
+feeds = dict([("home-bakery-system", "Home Bakery"), ("family-care-hub", "Family Care"), ("estate-executor-kit", "Estate Executor"), ("homecare-pro", "HomeCare Pro")])
 pins = json.loads((ROOT / "data/pins.json").read_text())
 live = [p for p in pins if datetime.date.fromisoformat(p["date"]) <= today]
 # first time an item goes live, stamp it with the real time so Pinterest sees it as new
 pub_path = ROOT / "data/published.json"
 published = json.loads(pub_path.read_text()) if pub_path.exists() else {}
-stamp = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0).isoformat()
+check(ROOT,pins,published,today,feeds)
+stamp = started.isoformat()
 for p in live:
     published.setdefault(p["guid"], stamp)
-pub_path.write_text(json.dumps(published, indent=1))
+
 live.sort(key=lambda p: published[p["guid"]], reverse=True)
 
 def item(p):
@@ -43,10 +47,12 @@ def write(name, items, title):
  </channel>
 </rss>
 """
+    validate(xml, items)
     (ROOT / name).write_text(xml)
 
-now = format_datetime(datetime.datetime.now(datetime.timezone.utc))
+now = format_datetime(started)
 write("feed.xml", live, "LumivexaStore")
-for slug, t in [("home-bakery-system", "Home Bakery"), ("family-care-hub", "Family Care"), ("estate-executor-kit", "Estate Executor"), ("homecare-pro", "HomeCare Pro")]:
+for slug, t in feeds.items():
     write(f"feed-{slug}.xml", [p for p in live if p.get("feed") == slug], f"LumivexaStore - {t}")
+pub_path.write_text(json.dumps(published, indent=1))
 print(f"{len(live)} of {len(pins)} pins live")
