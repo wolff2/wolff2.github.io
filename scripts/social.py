@@ -10,6 +10,7 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parents[1]
 STATE = ROOT / '.social-state'
 FB = '1552032271319348'
+IG = '17841439893765305'
 RESERVED = [603,602,606,605,601,610,609,613,607,612]
 BLOCKED = {dt.date(2026,12,17)+dt.timedelta(days=i*3) for i in range(len(RESERVED))}
 TZ = ZoneInfo("Europe/Istanbul")
@@ -68,7 +69,7 @@ class NoRedirect(HTTPRedirectHandler):
     def redirect_request(self,*args): return None
 
 def graph(network,path,body=None,fields=None):
-    host='graph.facebook.com' if network=='facebook' else 'graph.instagram.com'
+    host='graph.facebook.com'  # Unified Login system-user token
     token=os.environ['FB_TOKEN' if network=='facebook' else 'IG_TOKEN']
     url=f'https://{host}/v26.0/{path}'
     if fields: url+='?'+urlencode({'fields':fields})
@@ -86,9 +87,9 @@ def check(network):
     if network=='facebook':
         if str(graph(network,'me',fields='id')['id'])!=FB: raise ValueError('Wrong Facebook Page')
         return FB
-    me=graph(network,'me',fields='user_id,username')
-    uid=str(me['user_id'])
-    if not uid.isdigit() or me['username'].lower()!=os.environ['IG_USERNAME'].strip().lstrip('@').lower():
+    me=graph(network,IG,fields='id,username')
+    uid=str(me['id'])
+    if uid!=IG or me['username'].lower()!=os.environ['IG_USERNAME'].strip().lstrip('@').lower():
         raise ValueError('Wrong Instagram account')
     return uid
 

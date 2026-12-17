@@ -24,6 +24,14 @@ with patch.object(s,'graph',return_value={'id':'wrong','username':'wrong','user_
         try: s.check(network)
         except ValueError: pass
         else: raise AssertionError('wrong identity accepted')
+with patch.object(s,'graph',return_value={'id':s.IG,'username':'lumivexastore'}) as api, patch.dict(os.environ,IG_USERNAME='lumivexastore'):
+    assert s.check('instagram')==s.IG
+    api.assert_called_once_with('instagram',s.IG,fields='id,username')
+    for wrong in [{'id':'123','username':'lumivexastore'},{'id':s.IG,'username':'other'}]:
+        api.return_value=wrong
+        try: s.check('instagram')
+        except ValueError: pass
+        else: raise AssertionError('Instagram identity mismatch')
 for net in s.CHANNELS:
     for fail in [False,True]:
         with TemporaryDirectory() as tmp, patch.object(s,'STATE',Path(tmp)),patch.object(s,'check',return_value='123'),patch.object(s,'build_opener') as op,patch.object(s.subprocess,'run'),patch.object(s,'graph') as graph:
