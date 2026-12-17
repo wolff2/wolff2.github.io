@@ -1,20 +1,15 @@
-name: Render winter pin artwork
+name: Preview full Pinterest campaign
 on:
   push:
     branches: [winter-pins-2026]
-    paths: ['campaign/**', '.github/workflows/winter-art.yml']
 permissions:
-  contents: write
+  contents: read
 jobs:
-  artwork:
+  calendar:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: |
-          sudo apt-get install -y fonts-dejavu-core
-          python3 -m pip install --quiet Pillow==11.3.0
-          python3 campaign/render.py
-          git config user.name lumivexa-bot
-          git config user.email lumivexa-bot@users.noreply.github.com
-          git add 'pins/*-7??.jpg' 'pins/*-8??.jpg'
-          git diff --cached --quiet || (git commit -m "Build 157 original winter Pinterest images" && git push origin HEAD:winter-pins-2026)
+      - run: python3 scripts/test_pin_queue.py
+      - run: python3 scripts/test_social.py
+      - run: python3 scripts/build_guides.py && python3 scripts/build_feed.py
+      - run: python3 campaign/test_calendar.py
