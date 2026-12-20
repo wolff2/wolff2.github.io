@@ -52,9 +52,9 @@ def pick(network,day,history,posts):
     used={e['pin'] for e in history.values()}
     if network=='facebook': used.update(RESERVED)
     last=history[max(history)]['pin'] if history else None
-    # Give each weekly boarding post the next open slot on or after its date.
+    # Give each weekly product post the next open slot on or after its date.
     candidates = posts.keys() - used
-    weekly = {n for n in candidates if posts[n][0]['feed'] == 'stableledger-pro'}
+    weekly = {n for n in candidates if posts[n][0]['feed'] in {'stableledger-pro', 'caregiver-handoff-pro'}}
     due = {n for n in weekly if posts[n][0]['date'] <= day.isoformat()}
     available=sorted((candidates-weekly)|due,key=lambda n:(posts[n][1]==posts.get(last,(None,None))[1],n not in due,n!=603,n))
     if not available and weekly: return None

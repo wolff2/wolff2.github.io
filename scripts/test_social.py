@@ -60,3 +60,20 @@ for channel in s.CHANNELS:
         simulated[str(day)]={"pin":n}
     assert weekly <= {e["pin"] for e in simulated.values()}
 print('Social checks passed')
+
+handoffs={n for n,item in p.items() if item[0]['feed']=='caregiver-handoff-pro'}
+assert set(range(685,697)) <= handoffs
+for net in s.CHANNELS:
+    h={}
+    for i in range(90):
+        day=d.date(2026,12,17)+d.timedelta(days=i)
+        n=s.pick(net,day,h,p)
+        if n is None: continue
+        if n in handoffs:
+            assert str(day)>=p[n][0]['date']
+            assert p[n][1]=='https://www.etsy.com/listing/4644674491'
+            assert len(s.caption(net,n,p[n]))<2200
+        h[str(day)]={'pin':n}
+        if handoffs <= {v['pin'] for v in h.values()}: break
+    assert handoffs <= {v['pin'] for v in h.values()}
+    print(net,'first handoff',next(day for day,v in h.items() if v['pin'] in handoffs))
