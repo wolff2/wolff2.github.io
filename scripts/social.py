@@ -54,7 +54,7 @@ def pick(network,day,history,posts):
     last=history[max(history)]['pin'] if history else None
     # Give each weekly product post the next open slot on or after its date.
     candidates = posts.keys() - used
-    weekly = {n for n in candidates if posts[n][0]['feed'] in {'stableledger-pro', 'caregiver-handoff-pro'}}
+    weekly = {n for n in candidates if posts[n][0]['feed'] in {'stableledger-pro', 'caregiver-handoff-pro', 'carecheck-pro'}}
     due = {n for n in weekly if posts[n][0]['date'] <= day.isoformat()}
     available=sorted((candidates-weekly)|due,key=lambda n:(posts[n][1]==posts.get(last,(None,None))[1],n not in due,n!=603,n))
     if not available and weekly: return None

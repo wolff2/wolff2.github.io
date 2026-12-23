@@ -8,7 +8,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://wolff2.github.io"
 started = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0)
 today = started.date()
-feeds = dict([("home-bakery-system", "Home Bakery"), ("family-care-hub", "Family Care"), ("estate-executor-kit", "Estate Executor"), ("homecare-pro", "HomeCare Pro"), ("stableledger-pro", "StableLedger Pro"), ("caregiver-handoff-pro", "Caregiver Handoff Pro")])
+feeds = dict([("home-bakery-system", "Home Bakery"), ("family-care-hub", "Family Care"), ("estate-executor-kit", "Estate Executor"), ("homecare-pro", "HomeCare Pro"), ("stableledger-pro", "StableLedger Pro"), ("carecheck-pro", "CareCheck Pro"), ("caregiver-handoff-pro", "Caregiver Handoff Pro")])
 pins = json.loads((ROOT / "data/pins.json").read_text())
 live = [p for p in pins if datetime.date.fromisoformat(p["date"]) <= today]
 # first time an item goes live, stamp it with the real time so Pinterest sees it as new
@@ -36,6 +36,8 @@ def item(p):
 
 def write(name, items, title):
     description = "Horse boarding, livery and stable management with StableLedger Pro" if name == "feed-stableledger-pro.xml" else "Spreadsheet templates for Google Sheets and Excel"
+    if name == "feed-carecheck-pro.xml":
+        description = "Home care invoice checks, caregiver hours and family payment records"
     if name == "feed-caregiver-handoff-pro.xml":
         description = "Family caregiver handoffs, respite care schedules and return checklists"
     xml = f"""<?xml version="1.0" encoding="UTF-8"?>

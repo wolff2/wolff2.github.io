@@ -77,3 +77,24 @@ for net in s.CHANNELS:
         if handoffs <= {v['pin'] for v in h.values()}: break
     assert handoffs <= {v['pin'] for v in h.values()}
     print(net,'first handoff',next(day for day,v in h.items() if v['pin'] in handoffs))
+
+care = {n for n, item in p.items() if item[0]['feed'] == 'carecheck-pro'}
+assert set(range(697,709)) <= care
+for net in s.CHANNELS:
+    history = {}
+    for offset in range(95):
+        day = d.date(2026,12,17) + d.timedelta(days=offset)
+        n = s.pick(net,day,history,p)
+        if n is None:
+            continue
+        if n in care:
+            assert p[n][0]['date'] <= str(day)
+            assert p[n][1] == 'https://www.etsy.com/listing/4646799406'
+            assert len(s.caption(net,n,p[n])) < 2200
+        history[str(day)] = {'pin': n}
+        assert s.pick(net,day,history,p) is None
+        if set(range(697,709)) <= {v['pin'] for v in history.values()}:
+            break
+    chosen = [k for k,v in history.items() if v['pin'] in range(697,709)]
+    assert len(chosen) == 12
+    print(net, 'CareCheck Pro simulation', chosen)
